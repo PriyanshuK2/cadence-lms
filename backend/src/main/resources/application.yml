@@ -1,0 +1,32 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: cadence-lms-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/cadence_lms?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:lms_user}
+    password: ${DB_PASSWORD:lms_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+app:
+  jwt:
+    # Base64-encoded 256-bit+ secret; override via JWT_SECRET env var in production
+    secret: ${JWT_SECRET:Q2FkZW5jZUxNU1N1cGVyU2VjcmV0S2V5Rm9ySldUU2lnbmluZ0F0TGVhc3QyNTZCaXRzTG9uZzIwMjY=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
+logging:
+  level:
+    com.cadence.lms: INFO
+    org.springframework.security: INFO
